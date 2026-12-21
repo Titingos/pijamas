@@ -42,6 +42,7 @@ body.has #cart{display:block}
 #cart .lst b{font-weight:800}
 #cart .lst button{border:0;background:none;color:var(--red);font:800 16px Nunito,sans-serif;cursor:pointer;padding:0 4px}
 #cart a{display:block;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px;font-size:17px}
+#zoom{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px}#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%;border-radius:10px}#zoom b{position:absolute;top:10px;right:14px;color:#fff;font-size:34px;line-height:1}
 #cart a small{display:block;font-weight:700;font-size:13px;opacity:.95}
 </style></head><body>
 <header><h1>Pijamas navideñas 🎄</h1><p>Children's Place originales · 100% algodón</p></header>
@@ -51,6 +52,7 @@ body.has #cart{display:block}
 <main id="m"></main>
 <footer>Titingos Spot, dentro de Plaza Natura, frente a Gallo más Gallo<br>WhatsApp 5863 0045</footer>
 <div id="cart"><div class="lst" id="lst"></div><a id="go" href="#">Pedir por WhatsApp</a></div>
+<div id="zoom"><b>✕</b><img alt=""></div>
 <script src="data.js?v=6"></script>
 <script>
 {
@@ -73,8 +75,8 @@ function totals(){
  return {np:pj.length,nc,total:tp+tc};
 }
 function chip(n,t,lab){return '<button type="button" data-n="'+n+'" data-t="'+t+'" class="'+(has(n,t)?"on":"")+'">'+lab+'</button>'}
-function card(it,ok){const ts=it.t.filter(ok);const sel=ts.some(t=>has(it.n,t));return '<article class="card'+(sel?" sel":"")+'"><a class="ph" href="'+it.img+'" target="_blank"><img loading="lazy" src="'+it.img+'" alt="Pijama '+it.name+'"></a><div class="info"><h3>'+it.name+'</h3><div class="pr">Con promo C$'+it.p1+'<small>2.ª en adelante C$'+it.p2+'</small></div><div class="lbl">Toque su talla:</div><div class="tl">'+ts.map(t=>chip(it.n,t,L(t))).join("")+'</div>'+(it.g!=="unisex"?'<div class="g">Versión '+it.g+'</div>':'')+'</div></article>'}
-function calc(){const sel=CAL.t.some(t=>has("C",t));return '<section id="calcetines"><h2>Calcetines Santa 3D <small>· para bebé</small></h2><div class="grid"><article class="card'+(sel?" sel":"")+'"><a class="ph" href="'+CAL.img+'" target="_blank"><img loading="lazy" src="'+CAL.img+'" alt="Calcetines Santa 3D"></a><div class="info"><h3>Calcetines Santa 3D</h3><div class="pr">C$120 el par<small>C$100 si los lleva con una pijama (hasta el 24 de diciembre)</small></div><div class="lbl">Toque su talla:</div><div class="tl">'+CAL.t.map(t=>chip("C",t,t)).join("")+'</div></div></article></div></section>'}
+function card(it,ok){const ts=it.t.filter(ok);const sel=ts.some(t=>has(it.n,t));return '<article class="card'+(sel?" sel":"")+'"><a class="ph" href="#" data-z="'+it.img+'"><img loading="lazy" src="'+it.img+'" alt="Pijama '+it.name+'"></a><div class="info"><h3>'+it.name+'</h3><div class="pr">Con promo C$'+it.p1+'<small>2.ª en adelante C$'+it.p2+'</small></div><div class="lbl">Toque su talla:</div><div class="tl">'+ts.map(t=>chip(it.n,t,L(t))).join("")+'</div>'+(it.g!=="unisex"?'<div class="g">Versión '+it.g+'</div>':'')+'</div></article>'}
+function calc(){const sel=CAL.t.some(t=>has("C",t));return '<section id="calcetines"><h2>Calcetines Santa 3D <small>· para bebé</small></h2><div class="grid"><article class="card'+(sel?" sel":"")+'"><a class="ph" href="#" data-z="'+CAL.img+'"><img loading="lazy" src="'+CAL.img+'" alt="Calcetines Santa 3D"></a><div class="info"><h3>Calcetines Santa 3D</h3><div class="pr">C$120 el par<small>C$100 si los lleva con una pijama (hasta el 24 de diciembre)</small></div><div class="lbl">Toque su talla:</div><div class="tl">'+CAL.t.map(t=>chip("C",t,t)).join("")+'</div></div></article></div></section>'}
 function draw(){
  const h=decodeURIComponent(location.hash.slice(1)).replace(/^talla-/,"").toUpperCase();
  const one=items.some(it=>it.t.includes(h))?h:null;
@@ -96,6 +98,8 @@ function drawCart(){
  go.innerHTML="Pedir por WhatsApp<small>"+parts.join(" + ")+" · "+fmt(T.total)+" con promo, sin envío</small>";
 }
 document.addEventListener("click",e=>{
+ const z=e.target.closest("a[data-z]");if(z){e.preventDefault();const Z=document.getElementById("zoom");Z.querySelector("img").src=z.dataset.z;Z.classList.add("on");return;}
+ if(e.target.closest("#zoom")){document.getElementById("zoom").classList.remove("on");return;}
  const b=e.target.closest("button[data-n]");
  if(b){const n=b.dataset.n,t=b.dataset.t;const k=cart.findIndex(c=>key(c.n,c.t)===key(n,t));if(k>=0)cart.splice(k,1);else cart.push({n,t});const y=scrollY;draw();scrollTo(0,y);return;}
  const d=e.target.closest("button[data-del]");
