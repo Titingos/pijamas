@@ -43,7 +43,7 @@ const items=window.ITEMS||[];
 const L=t=>t==="0-3M"?"0-3 meses":t==="7"?"7-8":t;
 const SEC=[["bebe","Bebé","0 a 3 meses",t=>t==="0-3M"],["peques","Pequeños","tallas 2T a 5T",t=>/T$/.test(t)],["ninos","Niños y niñas","tallas 4 a 14",t=>/^\d+$/.test(t)]];
 const wa=it=>"https://wa.me/50558630045?text="+encodeURIComponent("Hola, quiero la pijama "+it.name+" 🎄 en talla ");
-const card=(it,ok)=>{const ts=it.t.filter(ok);return '<article class="card"><a class="ph" href="'+it.img+'" target="_blank"><img loading="lazy" src="'+it.img+'" alt="Pijama '+it.name+'"></a><div class="info"><h3>'+it.name+'</h3><div class="pr">Con promo C$'+it.p1+'<small>2.ª en adelante C$'+it.p2+'</small></div><div class="lbl">Tallas disponibles:</div><div class="tl">'+ts.map(t=>'<span>'+L(t)+'</span>').join("")+'</div>'+(it.g!=="unisex"?'<div class="g">Versión '+it.g+'</div>':'')+'<a class="btn" href="'+wa(it)+'">Pedir por WhatsApp</a></div></article>'};
+const card=(it,ok)=>{const ts=it.t.filter(ok);return '<article class="card"><a class="ph" href="'+it.img+'" target="_blank"><img loading="lazy" src="'+it.img+'" data-alt="'+(it.alt||'')+'" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt)this.src=this.dataset.alt" alt="Pijama '+it.name+'"></a><div class="info"><h3>'+it.name+'</h3><div class="pr">Con promo C$'+it.p1+'<small>2.ª en adelante C$'+it.p2+'</small></div><div class="lbl">Tallas disponibles:</div><div class="tl">'+ts.map(t=>'<span>'+L(t)+'</span>').join("")+'</div>'+(it.g!=="unisex"?'<div class="g">Versión '+it.g+'</div>':'')+'<a class="btn" href="'+wa(it)+'">Pedir por WhatsApp</a></div></article>'};
 function draw(){
 const h=decodeURIComponent(location.hash.slice(1)).replace(/^talla-/,"").toUpperCase();
 const one=items.some(it=>it.t.includes(h))?h:null;
@@ -54,5 +54,6 @@ document.getElementById("m").innerHTML=out;
 document.querySelector("nav").style.display=one?"none":"flex";
 }
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["bebe","peques","ninos",""].includes(h)&&!document.getElementById("bebe"))draw();else if(!["bebe","peques","ninos"].includes(h))draw()});draw();
+const sh=location.hash.slice(1);if(["bebe","peques","ninos"].includes(sh))setTimeout(()=>{const e=document.getElementById(sh);e&&e.scrollIntoView()},60);
 }
 </script></body></html>
