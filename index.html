@@ -33,10 +33,10 @@ footer{text-align:center;padding:18px;color:var(--mut);font-size:14px}
 </style></head><body>
 <header><h1>Pijamas navideñas 🎄</h1><p>Children's Place originales · 100% algodón</p></header>
 <div class="promo">1.ª pijama con 10% · de la 2.ª en adelante 20%<small>Desde 7 pijamas, precio especial · Envíos a todo el país</small></div>
-<nav><a href="#bebe">Bebé<small>0-3 meses</small></a><a href="#peques">Pequeños<small>2T a 5T</small></a><a href="#ninos">Niños<small>4 a 14</small></a></nav>
+<nav><a href="#bebe">Bebé<small>0-3 meses</small></a><a href="#peques">Pequeños<small>2T a 5T</small></a><a href="#ninos">Niños<small>4 a 14</small></a><a href="#calcetines">Calcetines<small>Santa 3D</small></a></nav>
 <main id="m"></main>
 <footer>Titingos Spot, dentro de Plaza Natura, frente a Gallo más Gallo<br>WhatsApp 5863 0045</footer>
-<script src="data.js"></script>
+<script src="data.js?v=5"></script>
 <script>
 {
 const items=window.ITEMS||[];
@@ -44,16 +44,18 @@ const L=t=>t==="0-3M"?"0-3 meses":t==="7"?"7-8":t;
 const SEC=[["bebe","Bebé","0 a 3 meses",t=>t==="0-3M"],["peques","Pequeños","tallas 2T a 5T",t=>/T$/.test(t)],["ninos","Niños y niñas","tallas 4 a 14",t=>/^\d+$/.test(t)]];
 const wa=it=>"https://wa.me/50558630045?text="+encodeURIComponent("Hola, quiero la pijama "+it.name+" 🎄 en talla ");
 const card=(it,ok)=>{const ts=it.t.filter(ok);return '<article class="card"><a class="ph" href="'+it.img+'" target="_blank"><img loading="lazy" src="'+it.img+'" data-alt="'+(it.alt||'')+'" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt)this.src=this.dataset.alt" alt="Pijama '+it.name+'"></a><div class="info"><h3>'+it.name+'</h3><div class="pr">Con promo C$'+it.p1+'<small>2.ª en adelante C$'+it.p2+'</small></div><div class="lbl">Tallas disponibles:</div><div class="tl">'+ts.map(t=>'<span>'+L(t)+'</span>').join("")+'</div>'+(it.g!=="unisex"?'<div class="g">Versión '+it.g+'</div>':'')+'<a class="btn" href="'+wa(it)+'">Pedir por WhatsApp</a></div></article>'};
+const CALC="<section id=\"calcetines\"><h2>Calcetines Santa 3D <small>· para bebé</small></h2><div class=\"grid\"><article class=\"card\"><a class=\"ph\" href=\"01_santa3d.jpg\" target=\"_blank\"><img loading=\"lazy\" src=\"01_santa3d.jpg\" alt=\"Calcetines Santa 3D\"></a><div class=\"info\"><h3>Calcetines Santa 3D</h3><div class=\"pr\">C$120 el par<small>C$100 si los lleva con una pijama (hasta el 24 de diciembre)</small></div><div class=\"lbl\">Tallas disponibles:</div><div class=\"tl\"><span>S 0-6 meses</span><span>M 6-12 meses</span></div><a class=\"btn\" href=\"https://wa.me/50558630045?text=Hola%2C%20quiero%20los%20calcetines%20Santa%203D%20%F0%9F%8E%85%20en%20talla%20\">Pedir por WhatsApp</a></div></article></div></section>";
 function draw(){
 const h=decodeURIComponent(location.hash.slice(1)).replace(/^talla-/,"").toUpperCase();
 const one=items.some(it=>it.t.includes(h))?h:null;
 let out="";
 if(one){out='<p class="hint">Pijamas en talla <b>'+L(one)+'</b> · <a href="#todas">Ver todas</a></p><div class="grid" style="margin-top:12px">'+items.filter(it=>it.t.includes(one)).map(it=>card(it,t=>t===one)).join("")+'</div>';}
 else{for(const[id,tit,sub,ok]of SEC){const l=items.filter(it=>it.t.some(ok));if(l.length)out+='<section id="'+id+'"><h2>'+tit+' <small>· '+sub+'</small></h2><div class="grid">'+l.map(it=>card(it,ok)).join("")+'</div></section>';}}
+if(!one)out+=CALC;
 document.getElementById("m").innerHTML=out;
 document.querySelector("nav").style.display=one?"none":"flex";
 }
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["bebe","peques","ninos",""].includes(h)&&!document.getElementById("bebe"))draw();else if(!["bebe","peques","ninos"].includes(h))draw()});draw();
-const sh=location.hash.slice(1);if(["bebe","peques","ninos"].includes(sh))setTimeout(()=>{const e=document.getElementById(sh);e&&e.scrollIntoView()},60);
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["bebe","peques","ninos","calcetines",""].includes(h)&&!document.getElementById("bebe"))draw();else if(!["bebe","peques","ninos","calcetines"].includes(h))draw()});draw();
+const sh=location.hash.slice(1);if(["bebe","peques","ninos","calcetines"].includes(sh))setTimeout(()=>{const e=document.getElementById(sh);e&&e.scrollIntoView()},60);
 }
 </script></body></html>
